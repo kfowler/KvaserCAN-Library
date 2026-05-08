@@ -110,6 +110,7 @@
 #define OPTION_USB_USBCAN_PRO_4HS_DEVICE         0 ///< Kvaser USBcan Pro 4xHS (01261-5)
 #define OPTION_USB_HYBRID_1HS_CANLIN_DEVICE      0 ///< Kvaser Hybrid CAN/LIN (01284-4)
 #define OPTION_USB_HYBRID_PRO_1HS_CANLIN_DEVICE  0 ///< Kvaser Hybrid Pro CAN/LIN (01288-2)
+#define OPTION_USB_LEAF_V3_DEVICE                1 ///< Kvaser Leaf v3 (01424-4)
 /** @} */
 
 /** @name  Kvaser Device Families
@@ -567,6 +568,22 @@ typedef enum kavser_device_family_t_ {
     #define USB_HYBRID_PRO_1HS_CANLIN_PRODUCT_ID  278U
     #define USB_HYBRID_PRO_1HS_CANLIN_DRV_FAMILY  KVASER_USB_MHYDRA_DEVICE_FAMILY
     #error Device properties not defined!
+#endif
+/** @} */
+
+/** @name  Kvaser Leaf v3 (01424-4)
+ *  @brief Single channel USB-to-CAN/CAN FD interface.
+ *  @{ */
+#if (OPTION_USB_LEAF_V3_DEVICE != 0)
+    #define USB_LEAF_V3_PRODUCT_ID  279U
+    #define USB_LEAF_V3_DRV_FAMILY  KVASER_USB_MHYDRA_DEVICE_FAMILY
+    #define USB_LEAF_V3_NUM_CHANNELS  1U
+    #define USB_LEAF_V3_CAN_CLOCK   80U
+    #define USB_LEAF_V3_TIMER_FREQ  80U
+    #define USB_LEAF_V3_CAP_CANFD   true
+    #define USB_LEAF_V3_CAP_NONISO  false
+    #define USB_LEAF_V3_CAP_SILENT_MODE  true
+    #define USB_LEAF_V3_CAP_ERROR_FRAME  false
 #endif
 /** @} */
 
